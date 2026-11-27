@@ -5,6 +5,7 @@ import DefaultLayout from '../../../layouts/DefaultLayout.astro';
 const projects = await getCollection('projects_fr');
 const omicsApps = projects.filter(p => p.data.category === 'omics');
 const cncProjects = projects.filter(p => p.data.category === 'cnc');
+const elephantProjects = projects.filter(p => p.data.category === 'elephant');
 ---
 
 <DefaultLayout title="Projets" lang="fr">
@@ -65,7 +66,22 @@ const cncProjects = projects.filter(p => p.data.category === 'cnc');
     ))}
   </ul>
 
-  <h2>Références</h2>
+  <h2>Elephant</h2>
+
+<p><b>Elephant</b> est une mémoire d'entreprise pour l'IA, sous votre contrôle, partagée entre agents humains &amp; IA — auto-hébergée, chaque réponse citant ses sources.</p>
+
+<ul>
+  {elephantProjects.map(p => (
+    <li>
+      <a href={`/portfolio/fr/projects/${p.id}/`}>{p.data.title}</a>
+      {p.data.description && (
+        <div class="project-list-desc">{p.data.description}</div>
+      )}
+    </li>
+  ))}
+</ul>
+
+<h2>Références</h2>
 
   <p id="ref-1">
     <b>[1]</b> Tuomas Granlund; Tommi Mikkonen; Vlad Stirbu (2020).<br />
