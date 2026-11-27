@@ -53,4 +53,14 @@ export const sidebar = [
       { text: 'PoS & liquid staking', href: '/portfolio/projects/cnc-collective/#pos' },
     ],
   },
+  {
+    text: 'Elephant',
+    href: '/portfolio/projects/elephant/',
+    link: true,
+    items: [
+      { text: 'The problem', href: '/portfolio/projects/elephant/#probleme' },
+      { text: 'The solution', href: '/portfolio/projects/elephant/#solution' },
+      { text: 'The result', href: '/portfolio/projects/elephant/#resultat' },
+    ],
+  },
 ];
