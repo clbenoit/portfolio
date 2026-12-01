@@ -4,8 +4,6 @@ import DefaultLayout from '../../../layouts/DefaultLayout.astro';
 
 const projects = await getCollection('projects_en');
 const omicsApps = projects.filter(p => p.data.category === 'omics');
-const cncProjects = projects.filter(p => p.data.category === 'cnc');
-const elephantProjects = projects.filter(p => p.data.category === 'elephant');
 ---
 
 <DefaultLayout title="Projects" lang="en">
@@ -36,14 +34,9 @@ const elephantProjects = projects.filter(p => p.data.category === 'elephant');
 
   <h3>Can I use it for clinical purposes?</h3>
 
-  <p>The honest answer is: <b>not yet</b>.</p>
   <p>These are <b>research and exploratory tools</b>.<br />
   Using it in routine diagnostics would require compliance with<br />
-  medical device software regulations and formal validation processes
-  <a href="/portfolio/en/projects/#ref-1">[1]</a> <a href="/portfolio/en/projects/#ref-2">[2]</a> <a href="/portfolio/en/projects/#ref-3">[3]</a>.</p>
-  <p>This is far beyond what a single developer can realistically achieve alone.<br /><br />
-  So if you feel like contributing to the project, don't hesitate to contact me:
-  <a href="mailto:benoitclement.data@gmail.com">benoitclement.data@gmail.com</a>.</p>
+  medical device software regulations and formal validation processes&nbsp;<a href="/portfolio/en/projects/#ref-1">[1]</a>&nbsp;<a href="/portfolio/en/projects/#ref-2">[2]</a>&nbsp;<a href="/portfolio/en/projects/#ref-3">[3]</a>.</p>
   <p>That said, these tools are designed to <b>lower the barrier</b> for institutions that want to:</p>
   <ul>
     <li>Reclaim control over their methylation data.</li>
@@ -56,28 +49,31 @@ const elephantProjects = projects.filter(p => p.data.category === 'elephant');
   <p><b>CNC (Chartreuse Node Crew)</b> is a 6+ developer collective (Grenoble, Paris, decentralized) that I co-founded, providing cross-functional coordination and technical leadership: scalable architecture, code review, prioritization and time-to-market optimization. The collective develops and operates in production for its members a <b>sovereign self-hosted AI infrastructure</b> (LLM/ML model serving, agentic workflows), <b>cloud services</b> and a <b>development platform</b> (agentic harness). Before this pivot, it provided a liquid staking service for two years (2024 – 2025): ~90% of its members exited in gains.</p>
 
   <ul>
-    {cncProjects.map(p => (
-      <li>
-        <a href={`/portfolio/en/projects/${p.id}/`}>{p.data.title}</a>
-        {p.data.description && (
-          <div class="project-list-desc">{p.data.description}</div>
-        )}
-      </li>
-    ))}
-  </ul>
-
-  <h2>Elephant</h2>
-
-<ul>
-  {elephantProjects.map(p => (
     <li>
-      <a href={`/portfolio/en/projects/${p.id}/`}>{p.data.title}</a>
-      {p.data.description && (
-        <div class="project-list-desc">{p.data.description}</div>
-      )}
+      <a href="/portfolio/en/projects/cnc-collective/">The collective</a>
+      <div class="project-list-desc">Sovereign self-hosted AI infrastructure, cloud services &amp; agentic development — a collective, not a company.</div>
     </li>
-  ))}
-</ul>
+    <li>
+      <a href="/portfolio/en/projects/warmess/">warmess — the command post for your AI code agents</a>
+      <div class="project-list-desc">Each agent works in an isolated environment on its own branch: automated execution, human decision.</div>
+    </li>
+    <li>
+      <a href="/portfolio/en/projects/elephant/">Elephant — the enterprise memory for AI</a>
+      <div class="project-list-desc">Sourced and auditable answers, fine-grained permissions for humans and agents, self-hosted.</div>
+    </li>
+    <li>
+      <a href="/portfolio/en/projects/ai/">AI infrastructure — ai.omicsverse.fr</a>
+      <div class="project-list-desc">LLM/ML model serving, REST APIs, LLMOps, fine-tuning.</div>
+    </li>
+    <li>
+      <a href="/portfolio/en/projects/cloud/">Cloud services — cloud.omicsverse.fr</a>
+      <div class="project-list-desc">Nextcloud instance interconnected with the collective's AI systems.</div>
+    </li>
+    <li>
+      <a href="/portfolio/en/projects/pos/">PoS &amp; liquid staking (2024–2025)</a>
+      <div class="project-list-desc">Full-node Proof-of-Stake hosting and liquid staking — discontinued service.</div>
+    </li>
+  </ul>
 
 <h2>References</h2>
 

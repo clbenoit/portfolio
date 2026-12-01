@@ -25,7 +25,21 @@ export const topNav = [
   { text: 'CV', href: '/portfolio/cv/' },
 ];
 
-export const sidebar = [
+export interface SidebarSubItem {
+  text: string;
+  href: string;
+  link?: boolean;
+  items?: SidebarSubItem[];
+}
+
+export interface SidebarSection {
+  text: string;
+  href?: string;
+  link?: boolean;
+  items?: SidebarSubItem[];
+}
+
+export const sidebar: SidebarSection[] = [
   {
     text: 'Projects Overview',
     href: '/portfolio/projects/',
@@ -46,21 +60,29 @@ export const sidebar = [
     href: '/portfolio/projects/cnc-collective/',
     link: true,
     items: [
-      { text: 'Services', href: '/portfolio/projects/cnc-collective/#services' },
-      { text: 'Development platform (warmess)', href: '/portfolio/projects/cnc-collective/#plateforme' },
-      { text: 'AI infrastructure & automation', href: '/portfolio/projects/cnc-collective/#infra-ia' },
-      { text: 'Cloud services', href: '/portfolio/projects/cnc-collective/#cloud' },
-      { text: 'PoS & liquid staking', href: '/portfolio/projects/cnc-collective/#pos' },
-    ],
-  },
-  {
-    text: 'Elephant',
-    href: '/portfolio/projects/elephant/',
-    link: true,
-    items: [
-      { text: 'The problem', href: '/portfolio/projects/elephant/#probleme' },
-      { text: 'The solution', href: '/portfolio/projects/elephant/#solution' },
-      { text: 'The result', href: '/portfolio/projects/elephant/#resultat' },
+      {
+        text: 'warmess',
+        href: '/portfolio/projects/warmess/',
+        link: true,
+        items: [
+          { text: 'The problem', href: '/portfolio/projects/warmess/#probleme' },
+          { text: 'The solution', href: '/portfolio/projects/warmess/#solution' },
+          { text: 'The result', href: '/portfolio/projects/warmess/#resultat' },
+        ],
+      },
+      {
+        text: 'Elephant',
+        href: '/portfolio/projects/elephant/',
+        link: true,
+        items: [
+          { text: 'The problem', href: '/portfolio/projects/elephant/#probleme' },
+          { text: 'The solution', href: '/portfolio/projects/elephant/#solution' },
+          { text: 'The result', href: '/portfolio/projects/elephant/#resultat' },
+        ],
+      },
+      { text: 'AI infrastructure & automation', href: '/portfolio/projects/ai/', link: true },
+      { text: 'Cloud services', href: '/portfolio/projects/cloud/', link: true },
+      { text: 'PoS & liquid staking (2024–2025)', href: '/portfolio/projects/pos/', link: true },
     ],
   },
 ];

@@ -4,8 +4,6 @@ import DefaultLayout from '../../../layouts/DefaultLayout.astro';
 
 const projects = await getCollection('projects_fr');
 const omicsApps = projects.filter(p => p.data.category === 'omics');
-const cncProjects = projects.filter(p => p.data.category === 'cnc');
-const elephantProjects = projects.filter(p => p.data.category === 'elephant');
 ---
 
 <DefaultLayout title="Projets" lang="fr">
@@ -36,14 +34,9 @@ const elephantProjects = projects.filter(p => p.data.category === 'elephant');
 
   <h3>Puis-je l'utiliser à des fins cliniques ?</h3>
 
-  <p>La réponse honnête est : <b>pas encore</b>.</p>
   <p>Ce sont des <b>outils de recherche et d'exploration</b>.<br />
   Les utiliser en diagnostic de routine nécessiterait une conformité<br />
-  aux réglementations sur les dispositifs médicaux logiciels et des processus de validation formels
-  <a href="/portfolio/fr/projects/#ref-1">[1]</a> <a href="/portfolio/fr/projects/#ref-2">[2]</a> <a href="/portfolio/fr/projects/#ref-3">[3]</a>.</p>
-  <p>C'est bien au-delà de ce qu'un seul développeur peut réaliser de manière réaliste seul.<br /><br />
-  Donc si vous souhaitez contribuer au projet, n'hésitez pas à me contacter :
-  <a href="mailto:benoitclement.data@gmail.com">benoitclement.data@gmail.com</a>.</p>
+  aux réglementations sur les dispositifs médicaux logiciels et des processus de validation formels&nbsp;<a href="/portfolio/fr/projects/#ref-1">[1]</a>&nbsp;<a href="/portfolio/fr/projects/#ref-2">[2]</a>&nbsp;<a href="/portfolio/fr/projects/#ref-3">[3]</a>.</p>
   <p>Cela dit, ces outils sont conçus pour <b>abaisser la barrière</b> pour les institutions qui souhaitent :</p>
   <ul>
     <li>Reprendre le contrôle de leurs données de méthylation.</li>
@@ -56,28 +49,31 @@ const elephantProjects = projects.filter(p => p.data.category === 'elephant');
   <p><b>CNC (Chartreuse Node Crew)</b> est un collectif de 6+ développeurs (Grenoble, Paris, décentralisé) que je cofonde, avec coordination transverse et leadership technique : architecture scalable, revue de code, priorisation et optimisation du time-to-market. Le collectif développe et opère en production pour ses membres une <b>infrastructure IA self-hosted souveraine</b> (serving de modèles LLM/ML, workflows agentiques), des <b>services cloud</b> et une <b>plateforme de développement</b> (harness agentique). Avant ce pivot, il a fourni pendant deux ans (2024 – 2025) un service de liquid staking : ~90 % des membres en sont sortis en gains.</p>
 
   <ul>
-    {cncProjects.map(p => (
-      <li>
-        <a href={`/portfolio/fr/projects/${p.id}/`}>{p.data.title}</a>
-        {p.data.description && (
-          <div class="project-list-desc">{p.data.description}</div>
-        )}
-      </li>
-    ))}
-  </ul>
-
-  <h2>Elephant</h2>
-
-<ul>
-  {elephantProjects.map(p => (
     <li>
-      <a href={`/portfolio/fr/projects/${p.id}/`}>{p.data.title}</a>
-      {p.data.description && (
-        <div class="project-list-desc">{p.data.description}</div>
-      )}
+      <a href="/portfolio/fr/projects/cnc-collective/">Le collectif</a>
+      <div class="project-list-desc">Infrastructure IA self-hosted souveraine, services cloud &amp; développement agentique — un collectif, pas une boîte.</div>
     </li>
-  ))}
-</ul>
+    <li>
+      <a href="/portfolio/fr/projects/warmess/">warmess — le poste de pilotage des agents IA de code</a>
+      <div class="project-list-desc">Chaque agent travaille dans un environnement isolé, sur sa propre branche : l'exécution est automatisée, la décision reste humaine.</div>
+    </li>
+    <li>
+      <a href="/portfolio/fr/projects/elephant/">Elephant — la mémoire d'entreprise pour l'IA</a>
+      <div class="project-list-desc">Réponses sourcées et auditables, droits d'accès fins pour les humains et les agents, auto-hébergé.</div>
+    </li>
+    <li>
+      <a href="/portfolio/fr/projects/ai/">Infrastructure IA — ai.omicsverse.fr</a>
+      <div class="project-list-desc">Serving de modèles LLM/ML, API REST, LLMOps, fine-tuning.</div>
+    </li>
+    <li>
+      <a href="/portfolio/fr/projects/cloud/">Services Cloud — cloud.omicsverse.fr</a>
+      <div class="project-list-desc">Instance Nextcloud inter-connectée aux systèmes IA du collectif.</div>
+    </li>
+    <li>
+      <a href="/portfolio/fr/projects/pos/">PoS &amp; liquid staking (2024–2025)</a>
+      <div class="project-list-desc">Hébergement de nœuds complets Proof-of-Stake et liquid staking — service arrêté.</div>
+    </li>
+  </ul>
 
 <h2>Références</h2>
 

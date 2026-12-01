@@ -1,0 +1,54 @@
+---
+title: "Warmess — le poste de pilotage de vos agents IA de code"
+description: "Poste de pilotage des agents IA de code : chaque agent travaille dans un environnement isolé, sur sa propre branche, et vous voyez en direct ce qu'il fait, ce qu'il a produit et comment l'application est modifiée — avant que quoi que ce soit ne rejoigne votre base de code. L'exécution est automatisée, la décision reste humaine : rien n'intègre sans avoir été vérifié, et rien ne se perd en cas d'échec."
+category: "warmess"
+lang: "fr"
+---
+
+# Warmess — le poste de pilotage de vos agents IA de code
+
+<video
+  autoPlay
+  loop
+  muted
+  playsInline
+  disablePictureInPicture
+  disableRemotePlayback
+  style={{ maxWidth: "100%", height: "auto" }}
+>
+  <source src="/portfolio/warmess.webm" type="video/webm" />
+</video>
+
+<h2 id="probleme">Le problème</h2>
+
+Développer avec des agents IA de code dans une équipe multi-développeurs :
+chaque agent travaille dans le même espace partagé — collisions de branches,
+PRs qui s'empilent, merges à la main, et aucune visibilité en temps réel sur
+ce que produit chaque agent. En cas d'échec : le travail est perdu.
+
+<h2 id="solution">La solution</h2>
+
+Poste de pilotage des agents IA de code : chaque agent travaille dans un
+environnement isolé, sur sa propre branche, et vous voyez en direct ce qu'il
+fait, ce qu'il a produit et comment l'application est modifiée — avant que
+quoi que ce soit ne rejoigne votre base de code. L'exécution est automatisée,
+la décision reste humaine : rien n'intègre sans avoir été vérifié, et rien
+ne se perd en cas d'échec.
+
+Harness sur mesure **par-dessus OpenCode (Manager)**, utilisable sur
+**Desktop et Mobile** (optimisé **STT/TTS**), co-développé avec **Popoyoko** :
+
+- **L'historique git en graphique** : chaque commit est un nœud (React Flow), les branches sont des lanes, les merges se lisent en éventail — l'état du repo se voit d'un coup d'œil
+- **Contextes d'agents isolés (« scopes »)** : un clic sur une branche spawn un worktree git, une branche de travail et une session OpenCode dédiée — les branches sont toujours créées par le harness, jamais par les agents
+- **Opérations git déterministes** : le harness exécute lui-même les rebases (worktree temporaire, `push --force-with-lease`) ; un agent n'intervient que sur les conflits. Les merges sont conduits par un agent isolé selon des règles déterministes (fast-forward pour un commit unique, sinon merge commit, puis effacement de la branche de travail)
+- **Scopes sans agent** : worktree + branche + liste de sous-tâches, sans session IA — chaque sous-tâche peut être lancée comme **scope enfant** (branche coupée de la branche du parent), et un agent se greffe à tout moment
+- **Contrôle en temps réel** : statut live (en cours / bloqué / en délégation), conversation consultable et répondable depuis l'interface, system prompt modifiable par contexte, abort / reprise
+- **Souveraineté bout-en-bout** : LLM auto-hébergé (vLLM), authentification unique partagée avec la plateforme — la chaîne des flux de données des modèles reste sous contrôle du collectif
+
+<h2 id="resultat">Le résultat</h2>
+
+Les services du collectif sont développés sur cette plateforme — ai., cloud.
+et dev.omicsverse.fr, et Elephant, la mémoire d'entreprise du collectif
+([projet dédié](/portfolio/fr/projects/elephant/)).
+
+[dev.omicsverse.fr](https://dev.omicsverse.fr)
