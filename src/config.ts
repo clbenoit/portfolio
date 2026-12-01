@@ -46,16 +46,6 @@ export const sidebar: SidebarSection[] = [
     link: true,
   },
   {
-    text: 'Genomics Data Analysis Apps',
-    items: [
-      { text: 'SomaVarDB', href: '/portfolio/projects/somavardb/' },
-      { text: 'GermlineVarDB', href: '/portfolio/projects/germlinevardb/' },
-      { text: 'MethylDB', href: '/portfolio/projects/methyldb/' },
-      { text: 'FilLT3r Shiny App', href: '/portfolio/projects/filtr3r-shiny/' },
-      { text: 'LRM_Elembio', href: '/portfolio/projects/lrm-elembio/' },
-    ],
-  },
-  {
     text: 'CNC Collective',
     href: '/portfolio/projects/cnc-collective/',
     link: true,
@@ -83,6 +73,16 @@ export const sidebar: SidebarSection[] = [
       { text: 'AI infrastructure & automation', href: '/portfolio/projects/ai/', link: true },
       { text: 'Cloud services', href: '/portfolio/projects/cloud/', link: true },
       { text: 'PoS & liquid staking (2024–2025)', href: '/portfolio/projects/pos/', link: true },
+    ],
+  },
+  {
+    text: 'Genomics Data Analysis Apps',
+    items: [
+      { text: 'SomaVarDB', href: '/portfolio/projects/somavardb/' },
+      { text: 'GermlineVarDB', href: '/portfolio/projects/germlinevardb/' },
+      { text: 'MethylDB', href: '/portfolio/projects/methyldb/' },
+      { text: 'FilLT3r Shiny App', href: '/portfolio/projects/filtr3r-shiny/' },
+      { text: 'LRM_Elembio', href: '/portfolio/projects/lrm-elembio/' },
     ],
   },
 ];
