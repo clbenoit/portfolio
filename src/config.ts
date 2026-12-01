@@ -61,7 +61,7 @@ export const sidebar: SidebarSection[] = [
     link: true,
     items: [
       {
-        text: 'warmess',
+        text: 'Warmess',
         href: '/portfolio/projects/warmess/',
         link: true,
         items: [
