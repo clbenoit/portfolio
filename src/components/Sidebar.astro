@@ -1,6 +1,6 @@
 ---
 import { sidebar, localizedHref } from '../config';
-import type { Locale } from '../config';
+import type { SidebarSection, SidebarSubItem, Locale } from '../config';
 
 export interface Props {
   lang?: Locale;
@@ -18,9 +18,9 @@ const currentPath = Astro.url.pathname;
     </svg>
     Newsletter
   </a>
-  {sidebar.map(section => (
+  {sidebar.map((section: SidebarSection) => (
     <div class="sidebar-section">
-      {section.link ? (
+      {section.link && section.href ? (
         <a
           href={localizedHref(section.href, lang)}
           class={currentPath === localizedHref(section.href, lang) ? 'sidebar-heading-link active' : 'sidebar-heading-link'}
@@ -32,14 +32,28 @@ const currentPath = Astro.url.pathname;
       )}
       {section.items && (
         <ul class="sidebar-items">
-          {section.items.map(item => (
+          {section.items.map((item: SidebarSubItem) => (
             <li>
               <a
                 href={localizedHref(item.href, lang)}
-                class={currentPath === localizedHref(item.href, lang) ? 'sidebar-link active' : 'sidebar-link'}
+                class={item.link ? 'sidebar-link sidebar-link--group' : 'sidebar-link'}
               >
                 {item.text}
               </a>
+              {item.items && (
+                <ul class="sidebar-subitems">
+                  {item.items.map((sub: SidebarSubItem) => (
+                    <li>
+                      <a
+                        href={localizedHref(sub.href, lang)}
+                        class={currentPath === localizedHref(sub.href, lang) ? 'sidebar-sublink active' : 'sidebar-sublink'}
+                      >
+                        {sub.text}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              )}
             </li>
           ))}
         </ul>
@@ -149,6 +163,37 @@ const currentPath = Astro.url.pathname;
   }
 
   .sidebar-link.active {
+    color: var(--color-backgroundAccent);
+    background: var(--color-backgroundIrisTint);
+  }
+
+  .sidebar-link--group {
+    font-weight: 600;
+    color: var(--color-text2);
+  }
+
+  .sidebar-subitems {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  .sidebar-sublink {
+    display: block;
+    font-size: 13px;
+    color: var(--color-text3);
+    text-decoration: none;
+    padding: 5px 8px 5px 24px;
+    border-radius: 6px;
+    transition: background 0.15s, color 0.15s;
+  }
+
+  .sidebar-sublink:hover {
+    background: var(--color-background3);
+    color: var(--color-text);
+  }
+
+  .sidebar-sublink.active {
     color: var(--color-backgroundAccent);
     background: var(--color-backgroundIrisTint);
   }

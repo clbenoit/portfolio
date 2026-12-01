@@ -1,0 +1,52 @@
+---
+title: "Warmess — the command post for your AI code agents"
+description: "Command post for AI code agents: each agent works in an isolated environment, on its own branch, and you see in real time what it is doing, what it has produced and how the application is modified — before anything joins your code base. Execution is automated, the decision stays human: nothing is integrated without being verified, and nothing is lost on failure."
+category: "warmess"
+lang: "en"
+---
+
+# Warmess — the command post for your AI code agents
+
+<video
+  autoPlay
+  loop
+  muted
+  playsInline
+  disablePictureInPicture
+  disableRemotePlayback
+  style={{ maxWidth: "100%", height: "auto" }}
+>
+  <source src="/portfolio/warmess.webm" type="video/webm" />
+</video>
+
+<h2 id="probleme">The problem</h2>
+
+Developing with AI code agents in a multi-developer team: each agent works in the same
+shared space — branch collisions, stacking PRs, manual merges, and no real-time
+visibility into what each agent produces. On failure: the work is lost.
+
+<h2 id="solution">The solution</h2>
+
+Command post for AI code agents: each agent works in an isolated environment, on its own
+branch, and you see in real time what it is doing, what it has produced and how the
+application is modified — before anything joins your code base. Execution is automated,
+the decision stays human: nothing is integrated without being verified, and nothing is
+lost on failure.
+
+A custom harness **on top of OpenCode (Manager)**, usable on **Desktop and Mobile**
+(**STT/TTS** optimized), co-developed with **Popoyoko**:
+
+- **Git history as a graph**: every commit is a node (React Flow), branches are lanes, merges fan out — the state of the repository is visible at a glance
+- **Isolated agent contexts ("scopes")**: one click on a branch spawns a git worktree, a work branch and a dedicated OpenCode session — branches are always created by the harness, never by the agents
+- **Deterministic git operations**: the harness runs the rebases itself (temporary worktree, `push --force-with-lease`); an agent steps in only on conflicts. Merges are driven by an isolated agent following deterministic rules (fast-forward for a single commit, merge commit otherwise, then the work branch is deleted)
+- **Session-less scopes**: worktree + branch + subtask list, no AI session — each subtask can be launched as a **child scope** (a branch cut from the parent's own branch), and an agent can be attached at any time
+- **Real-time control**: live status (running / stalled / delegating), conversation viewable and answered from the UI, per-context system prompt editing, abort / resume
+- **End-to-end sovereignty**: self-hosted LLM (vLLM), single authentication shared with the platform — the chain of model data flows stays under the collective's control
+
+<h2 id="resultat">The result</h2>
+
+The collective's services are developed on this platform — ai., cloud. and
+dev.omicsverse.fr, and Elephant, the collective's enterprise memory
+([dedicated project](/portfolio/en/projects/elephant/)).
+
+[dev.omicsverse.fr](https://dev.omicsverse.fr)

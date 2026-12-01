@@ -1,6 +1,6 @@
 ---
 import { sidebar, localizedHref } from '../config';
-import type { Locale } from '../config';
+import type { SidebarSection, SidebarSubItem, Locale } from '../config';
 
 export interface Props {
   lang?: Locale;
@@ -10,12 +10,16 @@ const { lang = 'en' } = Astro.props;
 const currentPath = Astro.url.pathname;
 
 type Chip = { text: string; href: string };
-type Section = { text: string; href?: string; items: Chip[] };
 
 const newsletterHref = localizedHref('/portfolio/newsletter/', lang);
 const newsletterChip: Chip = { text: 'Newsletter', href: newsletterHref };
 
-const allSections = sidebar.filter((s): s is Section => 'items' in s);
+const allSections = sidebar.filter((s): s is SidebarSection => 'items' in s && s.items !== undefined);
+
+const toChip = (item: SidebarSubItem): Chip => ({
+  text: item.text,
+  href: localizedHref(item.href, lang),
+});
 
 const isOverview = currentPath === localizedHref((sidebar[0] as { href: string }).href, lang);
 
@@ -24,27 +28,40 @@ if (isOverview) {
   chips = [
     newsletterChip,
     ...allSections.flatMap(s =>
-      s.items.map(item => ({ text: item.text, href: localizedHref(item.href, lang) }))
+      s.items!.flatMap(item => [toChip(item), ...(item.items ?? []).map(toChip)])
     ),
   ];
 } else {
-  const currentSection = allSections.find(s =>
-    s.items.some(item => currentPath === localizedHref(item.href, lang)) ||
-    (s.href ? currentPath === localizedHref(s.href, lang) : false)
-  );
-  if (currentSection) {
-    const items = currentSection.items.map(item => ({
-      text: item.text,
-      href: localizedHref(item.href, lang),
-    }));
-    // Section with its own page link (CNC Collective): the page link is the active
-    // chip, the anchor items are siblings (fragments never match currentPath).
-    const sectionChip = currentSection.href
-      ? { text: currentSection.text, href: localizedHref(currentSection.href, lang) }
-      : undefined;
-    const active = sectionChip ?? items.find(item => currentPath === item.href);
-    const siblings = sectionChip ? items : items.filter(item => currentPath !== item.href);
-    chips = active ? [active, newsletterChip, ...siblings] : [newsletterChip];
+  let foundSection: SidebarSection | null = null;
+  let foundItem: SidebarSubItem | null = null;
+  for (const s of allSections) {
+    if (s.href && currentPath === localizedHref(s.href, lang)) {
+      foundSection = s;
+      break;
+    }
+    const item = s.items!.find(i => currentPath === localizedHref(i.href, lang));
+    if (item) {
+      foundSection = s;
+      foundItem = item;
+      break;
+    }
+  }
+  const section = foundSection;
+  const item = foundItem;
+  if (section && item) {
+    // Page dédiée (warmess/Elephant) : chip active + ses ancres ; un item simple
+    // (app omics) : chip active + ses frères dans la même section.
+    const active = toChip(item);
+    const own = (item.items ?? []).map(toChip);
+    const siblings = own.length > 0
+      ? own
+      : (section.items ?? []).filter(i => i.href !== item.href).map(toChip);
+    chips = [active, newsletterChip, ...siblings];
+  } else if (section && section.href) {
+    // Page du hub (CNC Collective) : chip section active + items directs.
+    const sectionChip: Chip = { text: section.text, href: localizedHref(section.href, lang) };
+    const siblings = (section.items ?? []).map(toChip);
+    chips = [sectionChip, newsletterChip, ...siblings];
   } else {
     chips = [newsletterChip];
   }
