@@ -49,7 +49,7 @@ if (isOverview) {
   const section = foundSection;
   const item = foundItem;
   if (section && item) {
-    // Page dédiée (warmess/Elephant) : chip active + ses ancres ; un item simple
+    // Page dédiée (Warmess/Elephant) : chip active + ses ancres ; un item simple
     // (app omics) : chip active + ses frères dans la même section.
     const active = toChip(item);
     const own = (item.items ?? []).map(toChip);
