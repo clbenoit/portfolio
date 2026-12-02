@@ -28,3 +28,55 @@ Designed and operated in production a **sovereign, self-hosted AI infrastructure
 - Advanced data science (inferential statistics, graph theory)
 - Blockchain-enabled AI (on-chain data analysis and smart contract interaction)
 - High-uptime monitoring and distributed systems reliability
+
+<h2 id="modeles">Models served by the collective</h2>
+
+<p>
+  The following models run in production on the collective's
+  infrastructure (vLLM serving) and power its services — from
+  [Warmess](/portfolio/en/projects/warmess/) to
+  [Elephant](/portfolio/en/projects/elephant/).
+</p>
+
+<div class="table-wrap">
+  <table>
+    <thead>
+      <tr>
+        <th>Model</th>
+        <th>Role within the collective</th>
+        <th>In one sentence</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a href="https://huggingface.co/Qwen/Qwen3.8-27B">Qwen3.8-27B</a> (uncensored)</td>
+        <td>The "brain" of the agents: chat / generation model for the collective's services (agentic workflows, code)</td>
+        <td>Dense 27B general-purpose model with an outstanding reasoning-to-size ratio (262k context). The uncensored variant answers without a refusal filter: direct, complete answers, suited to embedded agentic use</td>
+      </tr>
+      <tr>
+        <td><a href="https://huggingface.co/Qwen/Qwen3-Embedding-8B">Qwen3-Embedding-8B</a></td>
+        <td>Knowledge vectorization: semantic search in Elephant (RAG)</td>
+        <td>Turns documents into vectors to retrieve content by meaning, not keywords. The 8B size is a good quality / cost trade-off at our volumes</td>
+      </tr>
+      <tr>
+        <td><a href="https://huggingface.co/Qwen/Qwen3-Reranker-4B">Qwen3-Reranker-4B</a></td>
+        <td>Re-ranking of Elephant's search results</td>
+        <td>A second pass that puts the most relevant documents first: measurable answer-quality gain at minimal cost (4B)</td>
+      </tr>
+      <tr>
+        <td><a href="https://huggingface.co/Qwen/Qwen3-ASR-1.7B">Qwen3-ASR-1.7B</a></td>
+        <td>Speech-to-text (STT): mobile voice input, meeting notes</td>
+        <td>Transcribes speech to text. Small model (1.7B), fast, runs locally</td>
+      </tr>
+      <tr>
+        <td><a href="https://huggingface.co/mistralai/Mistral-Multimodal-Embed-1B">Mistral-Multimodal-Embed-1B</a> (Clipstral)</td>
+        <td>Multimodal vectorization: images, videos and multilingual text in one shared search space</td>
+        <td>French open-weight model (Apache 2.0, 1.24B): search your photos and videos with text — or the reverse. ~2.5 GB of weights: served on a single GPU, including consumer-grade; ~100,000 photos ≈ 400 MB of vectors</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<p>
+  Technical cards and benchmarks for each model on Hugging Face.
+</p>
