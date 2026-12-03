@@ -25,11 +25,11 @@ Ce travail s'inscrit aussi dans un enjeu national : selon le Livre Blanc de la F
 
 ## Trouver le bon panel
 
-Notre panel de départ, limité aux CpGs de gènes connus pour les tumeurs cérébrales, ne couvrait qu'environ 1,5 % du génome — proche de la recommandation Nanopore habituelle pour maximiser le nombre d'échantillons par flow cell. Insuffisant : Sturgeon, entraîné sur du séquençage génome entier, hallucinait sur ces données trop parcellaires. Bien que ses auteurs montrent que l'Adaptive Sampling fonctionne
+Notre panel de départ, limité aux CpGs de gènes connus pour les tumeurs cérébrales, ne couvrait qu'environ 1,5 % du génome — proche de la recommandation Nanopore habituelle pour maximiser le nombre d'échantillons par flow cell. Ce panel minimal était un choix délibéré : en wet-lab, nous voulons regrouper un maximum d'échantillons par run de séquençage. Insuffisant : Sturgeon, entraîné sur du séquençage génome entier, hallucinait sur ces données trop parcellaires. Bien que ses auteurs montrent que l'Adaptive Sampling fonctionne
 
 **Premier enseignement** : la performance du classifieur dépend davantage de la largeur du génome ciblé que de la pertinence biologique stricte des régions choisies.
 
-Nous avons donc reconstruit le panel à partir des ~450 000 CpGs des puces Illumina 450K, en élargissant les fenêtres génomiques autour de ces régions pour capturer plus de lectures informatives en long-read. Après plusieurs itérations sur la taille de ces fenêtres, nous avons atteint un panel couvrant **près de 30 % du génome** — vingt fois plus que le panel initial.
+Nous avons donc reconstruit le panel à partir des ~450 000 CpGs des puces Illumina 450K, en élargissant les fenêtres génomiques autour de ces régions pour capturer plus de lectures informatives en long-read. Après plusieurs itérations sur la taille de ces fenêtres, nous avons atteint un panel couvrant **près de 30 % du génome** — vingt fois plus que le panel initial. Les données EPICv2 auraient permis d'aller plus loin, mais nous n'en avions pas le budget.
 
 ## Rétablir une classification robuste
 

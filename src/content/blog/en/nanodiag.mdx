@@ -25,11 +25,11 @@ This work also fits into a national context: according to the White Paper of the
 
 ## Finding the right panel
 
-Our initial panel, restricted to CpGs of genes known to be involved in brain tumours, covered only about 1.5 % of the genome — close to the usual Nanopore recommendation for maximising the number of samples per flow cell. That was insufficient: Sturgeon, trained on whole-genome sequencing, hallucinated on these too-sparse data. Although its authors show that Adaptive Sampling works,
+Our initial panel, restricted to CpGs of genes known to be involved in brain tumours, covered only about 1.5 % of the genome — close to the usual Nanopore recommendation for maximising the number of samples per flow cell. This minimal panel was a deliberate first choice: in the wet lab, we want to pool as many samples as possible per sequencing run. That was insufficient: Sturgeon, trained on whole-genome sequencing, hallucinated on these too-sparse data. Although its authors show that Adaptive Sampling works,
 
 **First lesson:** the classifier's performance depends more on the breadth of the targeted genome than on the strict biological relevance of the chosen regions.
 
-We therefore rebuilt the panel from the ~450,000 CpGs of the Illumina 450K arrays, widening the genomic windows around these regions to capture more informative long reads. After several iterations on window size, we obtained a panel covering **nearly 30 % of the genome** — twenty times more than the initial panel.
+We therefore rebuilt the panel from the ~450,000 CpGs of the Illumina 450K arrays, widening the genomic windows around these regions to capture more informative long reads. After several iterations on window size, we obtained a panel covering **nearly 30 % of the genome** — twenty times more than the initial panel. The EPICv2 data would have allowed going further, but we did not have the budget.
 
 ## Restoring robust classification
 
