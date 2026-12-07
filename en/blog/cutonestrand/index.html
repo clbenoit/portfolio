@@ -26,16 +26,20 @@ also known as a Protospacer Adjacent Motif. The canonical PAM is associated with
 We are therefore going to try to draw up an exhaustive list of all the genomic regions that could be used for this
 gene therapy.</p>
 <ol>
-<li>We start by selecting all the SNPs that are frequent in the population (&gt; 5%), for which we can
+<li>We start by selecting all the SNPs that are frequent in the population (&gt; 1%), for which we can
 use the gnomAD database <a href="#ref-4">[4]</a>.  We want the list created to be usable to treat as many
-patients as possible, so we avoid SNPs that are too rare.</li>
+patients as possible, so we avoid SNPs that are too rare. The threshold was set at 1% (rather than 5%)
+to keep a versatile tool applicable to other patients: one of the five SNPs finally retained is in fact
+present at only 3.64% in gnomAD.</li>
 <li>Only SNPs that induce the disappearance or appearance of the <strong>5‘-NGG-3’</strong>
 motif will allow us to target only the mutated allele while preserving the WT. To do this, we wrote an in-house script in Python.</li>
 <li>We used the <a href="https://github.com/lindenb/jvarkit">jvarkit tools suite</a> to reconstitute the genomic context of these SNPs, i.e.
 to add the flanking sequences to the left and right of our SNPs of interest, according to the human reference genome.</li>
 <li>Finally, we used the <a href="https://github.com/mckennalab/FlashFry">FlashFry</a> tool to calculate and predict efficiency and specificity
 scores for each of the positions we selected. We wanted to cut the diseased gene efficiently,
-without altering other regions of the genome.</li>
+without altering other regions of the genome. In parallel, the selection of the gRNAs was performed manually with
+the <a href="http://crispor.tefor.net/">CRISPOR</a> tool (efficiency score, specificity and off-target prediction); the automated
+pipeline reproduced exactly the same selection, considerably reducing the time needed for screening.</li>
 </ol>
 <p>Using this method, we were able to draw up a list of genomic positions of interest in the treatment of Ryanodine receptor
 type 1-related myopathies (RYR1-RM) of the ‘Autosomal-Dominant-Disorder’ type. <a href="#ref-5">[5]</a>
@@ -43,6 +47,8 @@ Thanks to next-generation sequencing, it is possible to obtain both genomic sequ
 at a reasonable cost. All the positions on our list for which the patient is heterozygous are therefore
 candidates for gene therapy!</p>
 <p><a href="https://github.com/clbenoit/CutOneStrand">Check out the analysis code here !</a></p>
+<h2 id="experimental-validation-on-the-patients-myoblasts">Experimental validation on the patient’s myoblasts</h2>
+<p>Out of 5 pairs of guides, only one deleted exons 18 to 20 (3,691 bp). In the edited clones, the mutant transcript drops from 51% to 33%, the amplitude of the calcium release becomes comparable to the control, and 34 of the 36 predicted off-target sites, sequenced, show no modification. The functional correction is partial (area under the curve upon KCl stimulation still different from the control) and the RyR1 protein level does not change significantly.</p>
 <h2 id="generalization">Generalization</h2>
 <p>Of course, the implementation of gene therapy has to deal with other obstacles and questions,
 but this approach can be generalised to other Autosomal-Dominant-Disorders and enable carers to
