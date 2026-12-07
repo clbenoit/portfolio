@@ -39,16 +39,19 @@ la séquence d'ADN cible correspondante dans le génome doit se trouver à côt�
 également appelé motif adjacent au protospacer. Le PAM canonique associé à la nucléase spCas9 est **5'-NGG-3'**.
 Nous allons donc tenter d'établir une liste exhaustive de toutes les régions génomiques qui pourraient être utilisées pour cette
 thérapie génique.
-1) Nous commençons par sélectionner tous les SNP fréquents dans la population (> 5 %), pour lesquels nous pouvons
+1) Nous commençons par sélectionner tous les SNP fréquents dans la population (> 1 %), pour lesquels nous pouvons
 utiliser la base de données gnomAD [\[4\]](#ref-4). Nous souhaitons que la liste créée soit utilisable pour traiter le plus grand nombre possible de
-patients, nous évitons donc les SNP trop rares.
+patients, nous évitons donc les SNP trop rares. Le seuil a été fixé à 1 % (plutôt que 5 %) afin de conserver un outil versatile
+applicable à d'autres patients : un des cinq SNP finalement retenus n'est en effet présent qu'à 3,64 % dans gnomAD.
 2) Seuls les SNP qui induisent la disparition ou l'apparition du motif **5'-NGG-3'**
 nous permettront de cibler uniquement l'allèle muté tout en préservant le WT. Pour ce faire, nous avons écrit un script interne en Python.
 3) Nous avons utilisé la [suite d'outils jvarkit](https://github.com/lindenb/jvarkit) pour reconstituer le contexte génomique de ces SNP, c'est-à-dire
 ajouter les séquences flanquantes à gauche et à droite de nos SNP d'intérêt, selon le génome de référence humain.
 4) Enfin, nous avons utilisé l'outil [FlashFry](https://github.com/mckennalab/FlashFry) pour calculer et prédire les scores d'efficacité et de spécificité
 pour chacune des positions que nous avons sélectionnées. Nous voulions couper le gène malade efficacement,
-sans altérer d'autres régions du génome.
+sans altérer d'autres régions du génome. En parallèle, la sélection des gRNAs a été effectuée manuellement avec
+l'outil [CRISPOR](http://crispor.tefor.net/) (score d'efficacité, spécificité et prédiction des effets hors-cible) ;
+le pipeline automatisé a reproduit exactement la même sélection, en réduisant considérablement le temps de criblage.
 
 Grâce à cette méthode, nous avons pu établir une liste de positions génomiques d'intérêt pour le traitement des myopathies liées au récepteur de la ryanodine de type 1 (RYR1-RM) de type « Autosomal-Dominant-Disorder ». [\[5\]](#ref-5)
 Grâce au séquençage de nouvelle génération, il est possible d'obtenir les deux séquences génomiques d'un patient
@@ -56,6 +59,10 @@ Grâce au séquençage de nouvelle génération, il est possible d'obtenir les d
 candidates à la thérapie génique !
 
 [Accédez au code d'analyse ici !](https://github.com/clbenoit/CutOneStrand)
+
+## Validation expérimentale sur les myoblastes du patient
+
+Sur 5 paires de guides, une seule a délété les exons 18 à 20 (3 691 pb). Dans les clones édités, le transcrit muté passe de 51 % à 33 %, l'amplitude de la libération de calcium redevient comparable au témoin, et 34 des 36 sites hors-cible prédits, séquencés, ne montrent aucune modification. La correction fonctionnelle est partielle (aire sous la courbe au KCl encore différente du témoin) et le niveau de protéine RyR1 ne change pas significativement.
 
 ## Généralisation
 
