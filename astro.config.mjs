@@ -13,6 +13,13 @@ export default defineConfig({
     mdx(),
   ],
   vite: {
+    server: {
+      watch: {
+        // Ignore the static build output (docs/dist) in dev: no HMR needed there,
+        // and it spares inotify watchers (ENOSPC on hosts with a low limit).
+        ignored: ['**/docs/dist/**'],
+      },
+    },
     optimizeDeps: {
       exclude: ['react/jsx-dev-runtime'],
     },
