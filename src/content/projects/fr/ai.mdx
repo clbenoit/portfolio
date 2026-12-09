@@ -73,6 +73,11 @@ Conception et exploitation en production d'une **infrastructure IA self-hosted s
         <td>Vectorisation multimodale : images, vidéos et texte multilingue dans un espace de recherche commun</td>
         <td>Modèle français open-weight (Apache 2.0, 1,24B) : chercher ses photos et vidéos avec du texte — ou l'inverse. ~2,5 Go de poids : sert sur un seul GPU, y compris grand public ; ~100 000 photos ≈ 400 Mo de vecteurs</td>
       </tr>
+      <tr>
+        <td><a href="https://huggingface.co/Qwen/Qwen4-35B-A3B">Qwen4-35B-A3B</a></td>
+        <td>Chat / génération : services agentiques du collectif (workflows, code), compréhension native image / vidéo, contexte natif 1M de tokens</td>
+        <td>MoE multimodal Apache 2.0 : 35B de paramètres dont ~3B activés par token — rapide et sobre, tourne sur un seul GPU quantifié ; selon Alibaba, surpasse le dense Qwen3.8-27B</td>
+      </tr>
     </tbody>
   </table>
 </div>
