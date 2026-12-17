@@ -30,16 +30,20 @@ lost on failure.
 A custom harness **on top of OpenCode (Manager)**, usable on **Desktop and Mobile**
 (**STT/TTS** optimized), co-developed with **Popoyoko**:
 
-- **Git history as a graph**: every commit is a node (React Flow), branches are lanes, merges fan out — the state of the repository is visible at a glance
-- **Isolated agent contexts ("scopes")**: one click on a branch spawns a git worktree, a work branch and a dedicated OpenCode session — branches are always created by the harness, never by the agents
-- **Deterministic git operations**: the harness runs the rebases itself (temporary worktree, `push --force-with-lease`); an agent steps in only on conflicts. Merges are driven by an isolated agent following deterministic rules (fast-forward for a single commit, merge commit otherwise, then the work branch is deleted)
-- **Session-less scopes**: worktree + branch + subtask list, no AI session — each subtask can be launched as a **child scope** (a branch cut from the parent's own branch), and an agent can be attached at any time
+- **A controlled chain**: every task follows a controlled chain — proposal, **your validation**, implementation in an isolated environment, verification, integration. Technical operations are executed by the tool identically every time; the AI only steps in on ambiguous cases
+- **Isolated work per agent ("scope")**: each agent works in a dedicated copy of your code, on its own branch — branches are always created by the tool, never by the agents. Nothing collides, nothing is lost
+- **Deterministic technical operations**: git operations (re-integrations, branch updates, cleanup) follow identical rules on every run, executed by the tool itself — the AI only steps in on conflicts, the ambiguous cases that require judgment
+- **Nothing integrates without proof**: automatic integration only happens when the task's end-of-task checklist is 100% complete, with evidence, and the audit has passed. A red flag — or a missing audit — and the decision comes back to you
+- **A continuous security audit**: a dedicated security-audit agent examines your code continuously (vulnerability watch) and produces condensed, deduplicated reports. It never modifies code: it observes and recommends
+- **At your organisation's scale**: your projects are organised by organisation and by application; supervisory agents are deployed and retired automatically as work progresses — you steer teams of agents, not branches
+- **Plan without AI**: prepare a task in advance — isolated environment, branch, task list — then launch agents one by one or together, at the moment you choose. Automation is staged, the budget under control
 - **Real-time control**: live status (running / stalled / delegating), conversation viewable and answered from the UI, per-context system prompt editing, abort / resume
-- **End-to-end sovereignty**: self-hosted LLM (vLLM), single authentication shared with the platform — the chain of model data flows stays under the collective's control
+- **End-to-end sovereignty**: self-hosted LLM, **a single model enforced by the platform** (each agent uses the collective's verified model), single authentication shared with the platform — the chain of model data flows stays under your control
+- **The repository state at a glance**: the full history is displayed as a graph — commits, branches, integrations — the project state is immediately visible
 
 <h2 id="resultat">The result</h2>
 
-The collective's services are developed on this platform. Personally, I am currently focusing on [Elephant](/portfolio/en/projects/elephant/), the collective's enterprise memory.
+The collective's services are developed on this platform. Personally, I am currently focusing on [Elephant](/portfolio/en/projects/elephant/), the collective's enterprise memory. **Roadmap: Warmess's development agents will be able to query this memory — specs, decisions, regulatory documents — to ground their work in your business reality.**
 
 <video
   autoPlay

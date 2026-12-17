@@ -32,16 +32,20 @@ ne se perd en cas d'échec.
 Harness sur mesure **par-dessus OpenCode (Manager)**, utilisable sur
 **Desktop et Mobile** (optimisé **STT/TTS**), co-développé avec **Popoyoko** :
 
-- **L'historique git en graphique** : chaque commit est un nœud (React Flow), les branches sont des lanes, les merges se lisent en éventail — l'état du repo se voit d'un coup d'œil
-- **Contextes d'agents isolés (« scopes »)** : un clic sur une branche spawn un worktree git, une branche de travail et une session OpenCode dédiée — les branches sont toujours créées par le harness, jamais par les agents
-- **Opérations git déterministes** : le harness exécute lui-même les rebases (worktree temporaire, `push --force-with-lease`) ; un agent n'intervient que sur les conflits. Les merges sont conduits par un agent isolé selon des règles déterministes (fast-forward pour un commit unique, sinon merge commit, puis effacement de la branche de travail)
-- **Scopes sans agent** : worktree + branche + liste de sous-tâches, sans session IA — chaque sous-tâche peut être lancée comme **scope enfant** (branche coupée de la branche du parent), et un agent se greffe à tout moment
+- **Une chaîne maîtrisée** : chaque tâche suit une chaîne contrôlée — proposition, **votre validation**, implémentation dans un environnement isolé, vérification, intégration. Les opérations techniques sont exécutées par l'outil de façon identique à chaque fois ; l'IA n'intervient que sur les cas ambigus
+- **Un travail isolé par agent (« scope »)** : chaque agent travaille dans une copie dédiée de votre code, sur sa propre branche — les branches sont toujours créées par l'outil, jamais par les agents. Rien ne collisionne, rien ne se perd
+- **Des opérations techniques déterministes** : les opérations git (réintégrations, mises à jour de branche, nettoyage) suivent des règles identiques à chaque exécution, exécutées par l'outil lui-même — l'IA n'intervient que sur les conflits, les cas ambigus qui demandent du jugement
+- **Rien n'intègre sans preuve** : l'intégration automatique n'a lieu que si la checklist de fin de tâche est complète à 100 %, preuves à l'appui, et que l'audit est passé. Un drapeau rouge — ou un audit manquant — et la décision vous revient
+- **Un audit sécurité en continu** : un agent d'audit sécurité dédié examine votre code en continu (vigilance des vulnérabilités connues) et produit des rapports condensés, sans doublons. Il ne modifie jamais le code : il constate et recommande
+- **À l'échelle de votre organisation** : vos projets sont organisés par organisation et par application ; des agents de supervision se déploient et se retirent automatiquement selon l'avancement — vous pilotez des équipes d'agents, pas des branches
+- **Planifier sans IA** : préparez une tâche d'avance — environnement isolé, branche, liste de tâches — puis lancez les agents une par une ou ensemble, au moment que vous choisissez. L'automatisation est échelonnée, le budget maîtrisé
 - **Contrôle en temps réel** : statut live (en cours / bloqué / en délégation), conversation consultable et répondable depuis l'interface, system prompt modifiable par contexte, abort / reprise
-- **Souveraineté bout-en-bout** : LLM auto-hébergé (vLLM), authentification unique partagée avec la plateforme — la chaîne des flux de données des modèles reste sous contrôle du collectif
+- **Souveraineté bout-en-bout** : LLM auto-hébergé, **un modèle unique imposé par la plateforme** (chaque agent utilise le modèle vérifié du collectif), authentification unique partagée — la chaîne des flux de données reste sous votre contrôle
+- **L'état du repo en un coup d'œil** : l'historique complet s'affiche en graphique — commits, branches, intégrations — l'état du projet se voit immédiatement
 
 <h2 id="resultat">Le résultat</h2>
 
-Les services du collectif sont développés sur cette plateforme. Personnellement, je me concentre actuellement sur [Elephant](/portfolio/fr/projects/elephant/), la mémoire d'entreprise du collectif.
+Les services du collectif sont développés sur cette plateforme. Personnellement, je me concentre actuellement sur [Elephant](/portfolio/fr/projects/elephant/), la mémoire d'entreprise du collectif. **Feuille de route : les agents de Warmess pourront interroger cette mémoire — specs, décisions, documents de réglementation — pour ancrer leur travail dans votre réalité métier.**
 
 <video
   autoPlay
