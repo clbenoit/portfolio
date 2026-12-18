@@ -21,13 +21,14 @@ const SKILLS_EN = [
       'Gradient Boosting Machines (XGBoost, LightGBM, CatBoost)',
       'AI/ML Development', 'MLOps / AI Ops',
       'GenAI & LLMs',
+      'Mixture of Experts (MoE)',
       'Retrieval Augmented Generation (RAG)',
       'RAGAS',
       'Agentic AI Systems',
       'Fast-Model Decision Layers (System 1, Routing, Re-ranking, Edge Inference)',
       'Algorithm Benchmarking',
       'PyTorch', 'scikit-learn', 'OpenCV',
-      'LangChain', 'LangGraph', 'LlamaIndex', 'Haystack', 'OpenAI API'
+      'LangChain', 'LangGraph', 'LlamaIndex', 'Haystack', 'OpenAI API', 'vLLM'
     ]
   },
   {
@@ -100,13 +101,14 @@ const SKILLS_FR = [
       'Gradient Boosting Machines (XGBoost, LightGBM, CatBoost)',
       'Développement IA/ML', 'MLOps / AI Ops',
       'GenAI & LLMs',
+      'Mixture of Experts (MoE)',
       'Retrieval Augmented Generation (RAG)',
       'RAGAS',
       'Systèmes IA Agentiques',
       'Couches de Décision Rapides (System 1, Routage, Re-ranking, Inférence Edge)',
       'Benchmark d\'Algorithmes',
       'PyTorch', 'scikit-learn', 'OpenCV',
-      'LangChain', 'LangGraph', 'LlamaIndex', 'Haystack', 'OpenAI API'
+      'LangChain', 'LangGraph', 'LlamaIndex', 'Haystack', 'OpenAI API', 'vLLM'
     ]
   },
   {
