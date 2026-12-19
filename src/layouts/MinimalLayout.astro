@@ -2,14 +2,25 @@
 import Nav from '../components/Nav.astro';
 import '../styles/tokens.css';
 import '../styles/global.css';
+import { siteConfig, siteDescription } from '../config';
 import type { Locale } from '../config';
 
 export interface Props {
   title?: string;
+  description?: string;
   lang?: Locale;
+  ogType?: 'website' | 'article';
 }
-const { title, lang } = Astro.props;
+const { title, description, lang, ogType = 'website' } = Astro.props;
 const htmlLang = lang ?? 'en';
+const fullTitle = title ? `${title} - Clément BENOIT` : 'Clément BENOIT';
+const metaDescription = description || siteDescription[htmlLang];
+const pathAfterBase = (Astro.url.pathname.startsWith(siteConfig.basePath)
+  ? Astro.url.pathname.slice(siteConfig.basePath.length)
+  : Astro.url.pathname).replace(/^\//, '');
+const canonical = `${siteConfig.baseUrl}${pathAfterBase}`;
+const hrefFor = (l: string) =>
+  `${siteConfig.baseUrl}${pathAfterBase.replace(/^(fr|en)(\/|$)/, `${l}$2`)}`;
 ---
 
 <!DOCTYPE html>
@@ -17,8 +28,19 @@ const htmlLang = lang ?? 'en';
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>{title ? `${title} - Clément BENOIT` : 'Clément BENOIT'}</title>
+    <title>{fullTitle}</title>
+    <meta name="description" content={metaDescription} />
     <link rel="icon" type="image/svg+xml" href="/portfolio/favicon.svg" />
+    <link rel="canonical" href={canonical} />
+    <link rel="alternate" hreflang="fr" href={hrefFor('fr')} />
+    <link rel="alternate" hreflang="en" href={hrefFor('en')} />
+    <meta property="og:type" content={ogType} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={metaDescription} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:site_name" content="Clément BENOIT" />
+    <meta property="og:locale" content={htmlLang === 'fr' ? 'fr_FR' : 'en_US'} />
+    <meta name="twitter:card" content="summary" />
   </head>
   <body>
     <Nav lang={htmlLang} />
