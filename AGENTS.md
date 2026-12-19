@@ -31,6 +31,19 @@ Règles :
 - `astro.config.mjs` : site `https://clbenoit.github.io/portfolio`, base `/portfolio/`,
   outDir `docs/dist/` — branche de développement : `devel`
 
+## SEO & sitemap
+
+- Chaque layout (`DefaultLayout`, `MinimalLayout`, `LandingLayout`) émet
+  automatiquement meta description, canonical, hreflang fr/en et balises Open
+  Graph — ne pas les dupliquer dans les pages.
+- `public/sitemap.xml` est **statique** (choix assumé : zéro dépendance) :
+  toute ajout/suppression de page dans `src/pages/` doit être répercutée dans
+  le sitemap (URLs complètes, avec trailing slash, sous
+  `https://clbenoit.github.io/portfolio/`).
+- `public/robots.txt` référence le sitemap — ne pas le modifier sans raison.
+- Description des pages : issue du frontmatter (`description`), avec fallback
+  `siteDescription` (par locale) défini dans `src/config.ts`.
+
 ## Vérification
 
 - `bun run build` (sortie statique → `docs/dist/`, GitHub Pages
