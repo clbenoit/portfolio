@@ -4,6 +4,12 @@ export const siteConfig = {
   basePath: '/portfolio',
 };
 
+// Default meta description (per locale), used when a page has no specific description.
+export const siteDescription: Record<Locale, string> = {
+  fr: "Clément BENOIT — données complexes, automatisation et IA : outils souverains, workflows auditables et prêts pour la production, bioinformatique clinique.",
+  en: "Clément BENOIT — complex data, automation and AI: sovereign tools, auditable production-ready workflows, clinical bioinformatics.",
+};
+
 export const locales = ['fr', 'en'] as const;
 export type Locale = (typeof locales)[number];
 export const defaultLocale: Locale = 'en';

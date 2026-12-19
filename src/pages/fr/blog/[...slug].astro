@@ -18,7 +18,7 @@ export async function getStaticPaths() {
 const { post, Content } = Astro.props;
 ---
 
-<MinimalLayout title={post.data.title} lang="fr">
+<MinimalLayout title={post.data.title} description={post.data.description} lang="fr" ogType="article">
   <div class="blog-layout">
     <BackArrow href="/portfolio/fr/blog/" />
     <article class="blog-post">

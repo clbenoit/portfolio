@@ -17,7 +17,7 @@ export async function getStaticPaths() {
 const { project, Content } = Astro.props;
 ---
 
-<DefaultLayout title={project.data.title} lang="en">
+<DefaultLayout title={project.data.title} description={project.data.description} lang="en">
   <div class="project-back">
     <BackArrow href="/portfolio/en/projects/" label="Projects Overview" />
   </div>
